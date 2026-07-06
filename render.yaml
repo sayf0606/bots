@@ -1,0 +1,18 @@
+# Render Blueprint: бесплатный Web Service для Telegram-бота.
+# Бот работает через polling; HTTP-порт слушает health-сервер (см. bot.py),
+# т.к. free Web Service обязан открыть порт. BOT_TOKEN задаётся секретом
+# в дашборде Render (sync:false — в git не хранится).
+services:
+  - type: web
+    name: catalog-bot
+    runtime: python
+    plan: free
+    region: frankfurt          # ближе к RU; можно oregon/singapore и т.д.
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /
+    envVars:
+      - key: BOT_TOKEN
+        sync: false            # ← вписать в дашборде Render (секрет)
+      - key: PYTHON_VERSION
+        value: "3.12.7"
